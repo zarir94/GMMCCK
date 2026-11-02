@@ -17,3 +17,18 @@
         @apply bg-primary text-primary-content;
     }
 }
+
+@layer components {
+    .responsive-border {
+        @apply divide-x divide-y border divide-inherit;
+        & > * {
+            @apply border-e-0;
+            &:nth-child(2n + 1) {
+                @apply md:border-e;
+            }
+            &:nth-last-child(2) {
+                @apply md:border-b-0;
+            }
+        }
+    }
+}

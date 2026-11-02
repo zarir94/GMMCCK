@@ -70,6 +70,11 @@ export interface Student {
 	half_yearly_result?: Result;
 	year_final_result?: Result;
 	ssc_result?: SscResult[];
+
+	hsc_roll?: number;
+	hsc_regno?: number | null;
+	hsc_gpa?: number | "ABSENT" | "FAIL";
+	hsc_result?: HscResult[];
 }
 
 export type BloodGroup = "B-ve" | "B+ve" | "A+ve" | "O+ve" | "AB+ve" | "A-ve" | "O-ve" | "AB-ve";
@@ -100,6 +105,12 @@ export interface SscResult {
 	subject: string;
 	marks: number;
 	grade: GradeEnum;
+}
+
+export interface HscResult {
+	subject: string;
+	grade: GradeEnum | "X";
+	marks?: number;
 }
 
 let parsedData: Student[] = (data as Student[]).sort((a, b) => {

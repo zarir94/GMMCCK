@@ -5,6 +5,7 @@
 	import { CDN, defaultImg, formatDate, onImageMounted } from "$lib/func.js";
 
   export let data;
+  $: hsc = data.hsc;
   $: hyr = data.hyr;
   $: yfr = data.yfr;
 </script>
@@ -42,7 +43,7 @@
   </div>
 </div>
 
-{#snippet ResultOverview(result: typeof hyr | typeof yfr)}
+{#snippet ResultOverview(result: typeof hsc | typeof hyr | typeof yfr)}
   <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 w-full mb-8">
     {#each [
       {
@@ -154,6 +155,11 @@
 {/snippet}
 
 <div class="mt-5 flex flex-col justify-center items-center">
+  <h2 class="text-2xl md:text-3xl font-bold">
+    HSC 26 Overview
+  </h2>
+  <div class="mb-4"></div>
+  {@render ResultOverview(hsc)}
   <h2 class="text-2xl md:text-3xl font-bold">
     Year Final Overview
   </h2>

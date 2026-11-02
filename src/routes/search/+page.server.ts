@@ -58,6 +58,14 @@ const FIELD_GROUPS = [
             { key: 'ssc_roll', label: 'Roll' },
             { key: 'ssc_regno', label: 'Registration no.' }
         ]
+    },
+    {
+        label: 'HSC',
+        fields: [
+            { key: 'hsc_roll', label: 'Roll' },
+            { key: 'hsc_regno', label: 'Registration no.' },
+            { key: 'hsc_gpa', label: 'GPA' }
+        ]
     }
 ];
 const FIELD_KEYS = FIELD_GROUPS.flatMap((g) => g.fields.map((f) => f.key));
@@ -77,7 +85,12 @@ function generatePagination(totalPages: number, currentPage: number) {
     return r;
 }
 
-const fieldVal = (s: Student, key: string) => String(s[key as keyof Student] ?? '');
+const fieldVal = (s: Student, key: string) => {
+    let value = s[key as keyof Student];
+    // Numeric GPAs are stored as 5 rather than 5.00, so normalize them for filtering.
+    if (key === 'hsc_gpa' && typeof value === 'number') return value.toFixed(2);
+    return String(value ?? '');
+};
 
 export const load: PageServerLoad = async ({ url }) => {
     let q = url.searchParams.get('q')?.trim() || '';

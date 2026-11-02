@@ -1,5 +1,6 @@
 import parsedData from "$lib/parsedData";
 import type { PageServerLoad } from "./$types";
+import stats_hsc from "./stats_hsc";
 import stats_hyr from "./stats_hyr";
 import stats_yfr from "./stats_yfr";
 
@@ -17,6 +18,7 @@ export const load: PageServerLoad = async ({  }) => {
 			}));
     return {
         students,
+        hsc: stats_hsc,
         hyr: stats_hyr,
         yfr: stats_yfr,
     };
