@@ -7,6 +7,7 @@
 	import HscResultSection from './components/HscResultSection.svelte';
 	import HscSubjectSelection from './components/HscSubjectSelection.svelte';
 	import PersonalInfo from './components/PersonalInfo.svelte';
+	import PreTestSection from './components/PreTestSection.svelte';
 	import SscResultSection from './components/SscResultSection.svelte';
 	import StudentProfile from './components/StudentProfile.svelte';
 
@@ -39,6 +40,7 @@
 {/if}
 {#if s.year_final_result}
   <ExamResultSection result={s.year_final_result} type="yfr" roll={s.roll} />
+  <PreTestSection roll={s.roll} />
 {/if}
 
 {#if s.hsc_gpa || s.hsc_result}
