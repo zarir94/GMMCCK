@@ -1,11 +1,37 @@
 <script lang="ts">
 	import type { Result } from '$lib/parsedData';
 	import { getGradeTheme } from '$lib/grades.js';
-	import { AwardIcon, ExternalLinkIcon, GemIcon, GhostIcon } from 'lucide-svelte';
+	import {
+		AwardIcon,
+		ClipboardListIcon,
+		ExternalLinkIcon,
+		GemIcon,
+		GhostIcon
+	} from 'lucide-svelte';
 
 	export let result: Result;
-	export let type: 'hyr' | 'yfr';
+	export let type: 'hyr' | 'yfr' | 'pre';
 	export let roll: string;
+
+	const HEADINGS = {
+		hyr: {
+			title: 'অর্ধ-বার্ষিক পরীক্ষার ফলাফল',
+			subtitle: 'Half-Yearly Exam Result',
+			exam: 'HSC Half Yearly 2026'
+		},
+		yfr: {
+			title: 'বার্ষিক পরীক্ষার ফলাফল',
+			subtitle: 'Year Final Exam Result',
+			exam: 'HSC Year Final 2026'
+		},
+		pre: {
+			title: 'প্রাক-নির্বাচনী পরীক্ষার ফলাফল',
+			subtitle: 'Pre Test Exam Result',
+			exam: 'HSC Pre Test 2027'
+		}
+	};
+
+	$: heading = HEADINGS[type];
 </script>
 
 <div class="card bg-base-200 border border-base-300 shadow-md mt-5" id="{type}">
@@ -13,12 +39,14 @@
     <div class="flex items-center justify-start gap-3">
       {#if type == 'hyr'}
         <div class="p-2 bg-linear-to-bl from-teal-700 to-blue-700 rounded-md text-white/90"><AwardIcon/></div>
-      {:else}
+      {:else if type == 'yfr'}
         <div class="p-2 bg-linear-to-bl from-fuchsia-700 to-cyan-700 rounded-md text-white/90"><GemIcon/></div>
+      {:else}
+        <div class="p-2 bg-linear-to-bl from-orange-700 to-rose-700 rounded-md text-white/90"><ClipboardListIcon/></div>
       {/if}
       <div class="flex flex-col gap-0.5">
-        <h2 class="card-title">{type == 'hyr' ? 'অর্ধ-বার্ষিক': 'বার্ষিক'} পরীক্ষার ফলাফল</h2>
-        <h3 class="tracking-wide">{type == 'hyr' ? 'Half-Yearly': 'Year Final'} Exam Result</h3>
+        <h2 class="card-title">{heading.title}</h2>
+        <h3 class="tracking-wide">{heading.subtitle}</h3>
         <span class="badge {Number(result.gpa) ? 'badge-info' : 'badge-warning'} badge-xs capitalize font-mono">{Number(result.gpa) ? `GPA ${result.gpa}` : result.gpa}</span>
       </div>
     </div>
@@ -54,7 +82,7 @@
       {/each}
       <div class="flex justify-center">
         <form action="https://www.mmcitycollege.edu.bd/index.php/academic-info/class-eleven-results-2" method="post" target="_blank" enctype="multipart/form-data">
-          <input type="hidden" name="jform[exam_name]" value={type == 'hyr' ? 'HSC Half Yearly 2026': 'HSC Year Final 2026'}>
+          <input type="hidden" name="jform[exam_name]" value={heading.exam}>
           <input type="hidden" name="jform[session]" value="2025-2026">
           <input type="hidden" name="jform[roll]" value="{roll}">
           <input type="hidden" name="task" value="academyaid.showResult">

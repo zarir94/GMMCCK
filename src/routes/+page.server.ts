@@ -1,8 +1,7 @@
 import parsedData from "$lib/parsedData";
 import type { PageServerLoad } from "./$types";
 import stats_hsc from "./stats_hsc";
-import stats_hyr from "./stats_hyr";
-import stats_yfr from "./stats_yfr";
+import stats_pre_test from "./stats_pre_test";
 
 export const load: PageServerLoad = async ({  }) => {
     let students = parsedData
@@ -14,13 +13,11 @@ export const load: PageServerLoad = async ({  }) => {
 				name: s.name_english,
 				group: s.group,
 				photo: s.photo,
-				isPass: s.half_yearly_result ? Boolean(Number(s.half_yearly_result.gpa)) : undefined
 			}));
     return {
         students,
         hsc: stats_hsc,
-        hyr: stats_hyr,
-        yfr: stats_yfr,
+        pre: stats_pre_test,
     };
 };
 

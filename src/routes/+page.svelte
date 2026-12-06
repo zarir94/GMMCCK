@@ -6,8 +6,7 @@
 
   export let data;
   $: hsc = data.hsc;
-  $: hyr = data.hyr;
-  $: yfr = data.yfr;
+  $: pre = data.pre;
 </script>
 
 <svelte:head>
@@ -43,7 +42,7 @@
   </div>
 </div>
 
-{#snippet ResultOverview(result: typeof hsc | typeof hyr | typeof yfr)}
+{#snippet ResultOverview(result: typeof hsc | typeof pre)}
   <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 w-full mb-8">
     {#each [
       {
@@ -156,22 +155,16 @@
 
 <div class="mt-5 flex flex-col justify-center items-center">
   <h2 class="text-2xl md:text-3xl font-bold">
+    Pre Test Overview
+  </h2>
+  <p class="-mt-1 text-info/50 font-mono text-xs">Class 12 - HSC 27</p>
+  <div class="mb-4"></div>
+  {@render ResultOverview(pre)}
+  <h2 class="text-2xl md:text-3xl font-bold">
     HSC 26 Overview
   </h2>
   <div class="mb-4"></div>
   {@render ResultOverview(hsc)}
-  <h2 class="text-2xl md:text-3xl font-bold">
-    Year Final Overview
-  </h2>
-  <p class="-mt-1 text-info/50 font-mono text-xs">Class 11 - HSC 27</p>
-  <div class="mb-4"></div>
-  {@render ResultOverview(yfr)}
-  <h2 class="text-2xl md:text-3xl font-bold">
-    Half Yearly Overview
-  </h2>
-  <p class="-mt-1 text-info/50 font-mono text-xs">Class 11 - HSC 27</p>
-  <div class="mb-4"></div>
-  {@render ResultOverview(hyr)}
   <h2 class="text-2xl md:text-3xl font-bold relative">
     Recent Folks
     <a href="/search" class="btn btn-primary btn-xs btn-soft absolute right-0 bottom-1/2 translate-x-full translate-y-1/2 scale-75">View All</a>

@@ -69,6 +69,7 @@ export interface Student {
 	photo: null | string;
 	half_yearly_result?: Result;
 	year_final_result?: Result;
+	pre_test_result?: Result;
 	ssc_result?: SscResult[];
 
 	hsc_roll?: number;

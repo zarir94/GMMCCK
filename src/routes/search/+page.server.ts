@@ -147,28 +147,36 @@ export const load: PageServerLoad = async ({ url }) => {
         if (phoneHits.length) pool = phoneHits;
     }
 
-    let fzSearch = fuzzysort.go(q, pool, {
-        keys: SEARCH_KEYS,
-        all: true,
-        scoreFn: (a) => {
-            let at = (i: number) => a[i]?.score ?? -1000;
-            let best = (from: number, to: number) => {
-                let m = -1000;
-                for (let i = from; i < to; i++) m = Math.max(m, at(i));
-                return m;
-            };
-            let n = NAME_KEYS.length;
-            let p = PARENT_KEYS.length;
-            let d = ID_KEYS.length;
-            return Math.max(
-                best(0, n) + 30,
-                best(n, n + p) + 15,
-                best(n + p, n + p + d) + 15,
-                best(n + p + d, SEARCH_KEYS.length)
-            );
-        }
-    });
-    let finalResult = fzSearch.map(s=>s.obj);
+    let finalResult: Student[];
+    if (/^\d{1,4}$/.test(q)) {
+        // A short pure-number query is a roll number: match it exactly and skip
+        // fuzzy search, so "140" only returns roll 140 instead of every field
+        // that happens to contain those digits.
+        finalResult = pool.filter((s) => Number(s.roll) === Number(q));
+    } else {
+        let fzSearch = fuzzysort.go(q, pool, {
+            keys: SEARCH_KEYS,
+            all: true,
+            scoreFn: (a) => {
+                let at = (i: number) => a[i]?.score ?? -1000;
+                let best = (from: number, to: number) => {
+                    let m = -1000;
+                    for (let i = from; i < to; i++) m = Math.max(m, at(i));
+                    return m;
+                };
+                let n = NAME_KEYS.length;
+                let p = PARENT_KEYS.length;
+                let d = ID_KEYS.length;
+                return Math.max(
+                    best(0, n) + 30,
+                    best(n, n + p) + 15,
+                    best(n + p, n + p + d) + 15,
+                    best(n + p + d, SEARCH_KEYS.length)
+                );
+            }
+        });
+        finalResult = fzSearch.map(s=>s.obj);
+    }
 
     if (sort == 'roll') finalResult.sort((a, b) => (Number(a.roll) || 0) - (Number(b.roll) || 0) || a.roll.localeCompare(b.roll));
     else if (sort == 'name') finalResult.sort((a, b) => a.name_english.localeCompare(b.name_english));

@@ -34,7 +34,7 @@
 <div class="mb-5">
   <form action="/search" method="get" class="flex flex-col gap-2">
     <div class="join w-full">
-      <input class="input input-primary w-full join-item" type="text" name="q" value="{data.q}" placeholder="Search name, phone or parent" />
+      <input class="input input-primary w-full join-item" type="text" name="q" value="{data.q}" placeholder="Search name, roll, phone or parent" />
       <button class="btn btn-primary px-2 join-item" aria-label="Search" type="submit">
         <SearchIcon/>
       </button>
