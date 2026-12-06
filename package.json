@@ -40,8 +40,13 @@
 		"vite": "^7.3.1"
 	},
 	"dependencies": {
+		"cheerio": "^1.2.0",
 		"fuzzysort": "^3.1.0",
 		"lucide-svelte": "^0.563.0",
-		"pagination-bar-generator": "^0.4.0"
+		"pagination-bar-generator": "^0.4.0",
+		"tough-cookie": "^6.1.0"
+	},
+	"allowScripts": {
+		"esbuild@0.27.3": true
 	}
 }

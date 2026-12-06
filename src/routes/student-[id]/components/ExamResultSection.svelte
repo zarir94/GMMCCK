@@ -17,17 +17,17 @@
 		hyr: {
 			title: 'অর্ধ-বার্ষিক পরীক্ষার ফলাফল',
 			subtitle: 'Half-Yearly Exam Result',
-			exam: 'HSC Half Yearly 2026'
+			code: 'hy'
 		},
 		yfr: {
 			title: 'বার্ষিক পরীক্ষার ফলাফল',
 			subtitle: 'Year Final Exam Result',
-			exam: 'HSC Year Final 2026'
+			code: 'yf'
 		},
 		pre: {
 			title: 'প্রাক-নির্বাচনী পরীক্ষার ফলাফল',
 			subtitle: 'Pre Test Exam Result',
-			exam: 'HSC Pre Test 2027'
+			code: 'pt'
 		}
 	};
 
@@ -81,11 +81,10 @@
         </li>
       {/each}
       <div class="flex justify-center">
-        <form action="https://www.mmcitycollege.edu.bd/index.php/academic-info/class-eleven-results-2" method="post" target="_blank" enctype="multipart/form-data">
-          <input type="hidden" name="jform[exam_name]" value={heading.exam}>
-          <input type="hidden" name="jform[session]" value="2025-2026">
-          <input type="hidden" name="jform[roll]" value="{roll}">
-          <input type="hidden" name="task" value="academyaid.showResult">
+        <form action="/public/result" method="post" target="_blank">
+          <input type="hidden" name="exam" value={heading.code}>
+          <input type="hidden" name="session" value="2025-2026">
+          <input type="hidden" name="roll" value={roll}>
           <button type="submit" class="btn btn-info btn-soft">View Original <ExternalLinkIcon class="size-4 -mt-1"/></button>
         </form>
       </div>
